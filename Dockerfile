@@ -1,6 +1,6 @@
 FROM debian:latest
 
-ENV CLINGO_TAG_VERSION v5.2.2
+ENV CLINGO_TAG_VERSION=v5.8.0
 
 RUN apt-get update && \
   apt-get install -y git build-essential cmake bison re2c && \
@@ -19,4 +19,4 @@ WORKDIR /opt/clingo
 RUN cmake -H/opt/clingo -B/opt/clingo -DCMAKE_BUILD_TYPE=release && \
   cmake --build /opt/clingo
 
-ENV PATH $PATH:/opt/clingo/bin
+ENV PATH=$PATH:/opt/clingo/bin
